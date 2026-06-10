@@ -59,4 +59,25 @@ onto it. Repeat per half.
 
 - Python + QMK CLI managed via `mise` (`mise use -g python@3.12`, `mise use -g pipx:qmk`)
 - ARM cross-compiler from Arch repos: `arm-none-eabi-gcc`, `arm-none-eabi-newlib`
+- `qmk_firmware` cloned at `~/qmk_firmware`; this board is symlinked in:
+  `~/qmk_firmware/keyboards/xande_split_kb` → `<repo>/keyboards/xande_split_kb`
 - Build: `qmk compile -kb xande_split_kb -km via`
+
+## Gotchas hit during the QMK 0.33.4 upgrade
+
+- **QMK 0.33.4 ships a Python `SyntaxError`** in `lib/python/qmk/cli/generate/`
+  (`config_h.py`, `rules_mk.py`): `except KeyError, IndexError:` must be
+  parenthesised. Patch both lines in `~/qmk_firmware` or no `qmk` subcommand runs.
+- **`keyboard.json` with `"url": ""`** is rejected wholesale by the current schema
+  (manifests as "no LAYOUTs / processor defaults to atmega32u4"). Omit `url` or
+  give it a value.
+- **VIA on Linux needs a udev rule.** `/dev/hidraw*` is root-only by default, so
+  usevia.app fails with `NotAllowedError` / "invalid protocol version". Install
+  `udev/60-xande-split-kb.rules` (must be numbered < 73 so the `uaccess` tag is
+  granted; uses `GROUP="input"`). See that file for steps.
+
+## Live keymap capture
+
+`tools/dump_via_keymap.py` reads the live VIA dynamic keymap straight off the
+keyboard over raw HID (decodes via QMK's keycode data, emits a `keymap.c`). Useful
+whenever usevia.app can't connect. `tools/live_keymap_raw.json` is a saved snapshot.
