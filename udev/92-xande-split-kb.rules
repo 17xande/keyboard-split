@@ -1,0 +1,12 @@
+# Grant the active local user read/write access to the xande-split-kb
+# (thatguycleeb "Alan", USB c41e:0007) raw HID interface, so VIA (usevia.app
+# via WebHID) and tools/dump_via_keymap.py can open it without root.
+#
+# Install:
+#   sudo cp udev/92-xande-split-kb.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# then unplug and replug the keyboard.
+#
+# TAG+="uaccess" hands access to the logged-in seat user (systemd-logind);
+# MODE/GROUP are a fallback for setups without uaccess.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="c41e", ATTRS{idProduct}=="0007", TAG+="uaccess", MODE="0660"
