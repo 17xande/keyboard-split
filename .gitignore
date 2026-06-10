@@ -11,6 +11,9 @@ qmk_firmware/
 # reproducible from source. The tracked thatguycleeb_alan_via.uf2 is the backup.)
 /xande_split_kb_*.uf2
 
+# Intermediate output of dump_via_keymap.py (superseded by the via keymap.c)
+tools/generated_keymap.c
+
 # Editor / OS cruft
 *.swp
 .DS_Store
