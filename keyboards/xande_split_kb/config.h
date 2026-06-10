@@ -1,5 +1,5 @@
-#ifndef CONFIG_H
-#define CONFIG_H
+// Copyright 2025 cleeb (@thatguycleeb)
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #pragma once
 
@@ -12,8 +12,3 @@
 
 #define BOOTMAGIC_LITE_ROW 0
 #define BOOTMAGIC_LITE_COLUMN 0
-
-/* Set 0 if debouncing isn't needed */
-#define DEBOUNCE 5
-
-#endif

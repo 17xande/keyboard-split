@@ -1,7 +1,6 @@
 {
-	"keyboard_name": "Alan is a liker of things",
+	"keyboard_name": "xande-split-kb",
 	"manufacturer": "thatguycleeb",
-	"url": "",
 	"maintainer": "cleeb",
 	"processor": "RP2040",
 	"usb": {
@@ -12,8 +11,6 @@
 	"bootloader": "rp2040",
 	"features": {
         "bootmagic": true,
-        "command": false,
-        "console": false,
         "extrakey": true,
         "mousekey": true,
         "nkro": true,

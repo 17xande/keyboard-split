@@ -1,9 +1,18 @@
-# Alan (thatguycleeb) — split keyboard firmware
+# xande-split-kb — split keyboard firmware
 
-QMK firmware and config for **"Alan is a liker of things"**, a custom split
-ergonomic keyboard designed by *thatguycleeb*. This repo versions the keyboard
-definition, keymaps, and a known-good compiled firmware so the build can be
-maintained against current QMK.
+QMK firmware and config for **xande-split-kb**, a custom split ergonomic
+keyboard based on the "Alan" design by *thatguycleeb*. This repo versions the
+keyboard definition, keymaps, and a known-good compiled firmware so the build
+can be maintained against current QMK.
+
+The board is maintained out-of-tree: the source of truth lives in this repo
+under `keyboards/xande_split_kb/`, and is made visible to a local `qmk_firmware`
+checkout via a symlink (`qmk_firmware/keyboards/xande_split_kb` → here). Build
+with `qmk compile -kb xande_split_kb -km via`.
+
+> The QMK keyboard **identifier** is `xande_split_kb` — QMK folder names cannot
+> contain hyphens (`^[0-9a-z][0-9a-z_/]*$`). The hyphenated **xande-split-kb** is
+> used as the human-facing name (USB product string and VIA definition name).
 
 ## Hardware facts
 
@@ -23,8 +32,9 @@ maintained against current QMK.
 | VIA             | Enabled (`VIA_ENABLE = yes`) |
 
 Source originates from the designer's own repo — this keyboard is **not** in
-mainline QMK, so it is maintained here as an out-of-tree (External Userspace)
-board.
+mainline QMK, so it is maintained out-of-tree. QMK's External Userspace only
+overlays *keymaps* for existing keyboards, not whole new keyboards, so the board
+is exposed to a local `qmk_firmware` checkout via a symlink instead (see above).
 
 ## Files
 
@@ -49,4 +59,4 @@ onto it. Repeat per half.
 
 - Python + QMK CLI managed via `mise` (`mise use -g python@3.12`, `mise use -g pipx:qmk`)
 - ARM cross-compiler from Arch repos: `arm-none-eabi-gcc`, `arm-none-eabi-newlib`
-- Build: `qmk compile -kb thatguycleeb/alan -km via`
+- Build: `qmk compile -kb xande_split_kb -km via`

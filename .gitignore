@@ -7,6 +7,10 @@
 # QMK firmware tree (cloned separately via `qmk setup`, not vendored here)
 qmk_firmware/
 
+# Auto-copied build outputs (QMK drops these in the userspace root on each build;
+# reproducible from source. The tracked thatguycleeb_alan_via.uf2 is the backup.)
+/xande_split_kb_*.uf2
+
 # Editor / OS cruft
 *.swp
 .DS_Store
