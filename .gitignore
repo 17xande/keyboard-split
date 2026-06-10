@@ -1,0 +1,12 @@
+# QMK build artifacts (the .uf2 backup is intentionally NOT ignored — it's our restore point)
+*.bin
+*.hex
+*.elf
+.build/
+
+# QMK firmware tree (cloned separately via `qmk setup`, not vendored here)
+qmk_firmware/
+
+# Editor / OS cruft
+*.swp
+.DS_Store
